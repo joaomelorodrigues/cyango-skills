@@ -12,6 +12,11 @@ const buildDir = path.join(root, "build", "openai");
 const stageDir = path.join(buildDir, "cyango");
 
 const manifest = JSON.parse(fs.readFileSync(path.join(openaiDir, "plugin.json"), "utf8"));
+const mcp = JSON.parse(fs.readFileSync(path.join(openaiDir, "mcp.json"), "utf8"));
+const auth = mcp.mcpServers?.cyango?.extensions?.["com.openai"]?.auth;
+if (auth?.type !== "oauth" || auth?.client?.mode !== "dcr" || !auth.baseScopes?.includes("mcp")) {
+  throw new Error("openai/mcp.json must declare OAuth DCR with the mcp scope");
+}
 fs.rmSync(buildDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(stageDir, "assets"), { recursive: true });
 

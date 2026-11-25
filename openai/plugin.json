@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cyango",
-  "version": "1.5.28",
+  "version": "1.5.29",
   "description": "Edit a live Cyango xr/studio story: scenes, layout, models, and interactions.",
   "author": {
     "name": "Cyango",
@@ -78,10 +78,10 @@
               "expected_behavior": "One red sphere is added to the first scene. Its scale is then doubled on all three axes. The reply gives the sphere ID and the scale before and after the change, for example 1, 1, 1 and then 2, 2, 2. The sphere stays red."
             },
             {
-              "description": "Rename a scene. Setup: on a computer, sign in at https://studio.cyango.com with the test account from Review details, open the story Review sample, turn MCP on in Story Settings, and keep that tab open. ChatGPT Web and Mobile then both use that tab.",
-              "prompt": "Rename the first scene of my Cyango story to Entrance.",
-              "tools_triggered": "list_scenes, update_scene",
-              "expected_behavior": "The first scene is renamed to Entrance, and the reply confirms the new name. update_scenes with one row is also correct. If the first scene is already called Entrance, the reply says so and nothing changes. No other scene changes."
+              "description": "List story assets. Setup: on a computer, sign in at https://studio.cyango.com with the test account from Review details, open the story Review sample, turn MCP on in Story Settings, and keep that tab open. ChatGPT Web and Mobile then both use that tab. No asset-folder ID is needed.",
+              "prompt": "List the assets attached to my open Cyango story. Give the name and category of each asset.",
+              "tools_triggered": "list_assets",
+              "expected_behavior": "The reply lists the assets attached to the sample story with their names and categories. The call succeeds without a folder ID and nothing in the story changes."
             }
           ],
           "negative": [
@@ -106,7 +106,7 @@
         "commerce_description": "This plugin does not sell products or process payments. It can read the product catalog of a shop the user already has in Cyango, edit the products of Cyango shops (names, descriptions, variants, prices, stock, media, visibility), and link products to entities in the story. Shopify products keep their names, prices and stock from Shopify. Checkout happens only in the published Cyango story, outside ChatGPT."
       },
       "publication": {
-        "release_notes": "Adds product catalog tools for xr/stores: create_products, update_products, delete_products and move_products. They edit products of Cyango shops; Shopify products only take media, AR and visibility changes. Products that a story uses are never deleted or moved. MCP can now connect from the xr/stores header, and bridge_status shows the connected app. The tools do not create shops, read orders or take payments."
+        "release_notes": "Fixes ChatGPT authentication by declaring OAuth Dynamic Client Registration and the mcp scope in the packaged server configuration. Every tool now advertises its OAuth security scheme. list_assets now works without a folder ID by listing assets attached to the open story."
       }
     }
   }

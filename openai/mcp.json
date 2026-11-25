@@ -3,7 +3,20 @@
   "mcpServers": {
     "cyango": {
       "type": "streamable-http",
-      "url": "https://mcp.cyango.com/mcp"
+      "url": "https://mcp.cyango.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp"
+            ]
+          }
+        }
+      }
     }
   }
 }

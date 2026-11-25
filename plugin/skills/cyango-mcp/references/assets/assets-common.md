@@ -18,7 +18,7 @@ Use this guide when working with editor assets through MCP.
 
 ```ts
 {
-  scope: "story" | "library" | "both", // default: "both"
+  scope: "story" | "library" | "both", // default: "story"
   category?: string,
   folderId?: string, // required for library/both
   fileTypes?: string[],
