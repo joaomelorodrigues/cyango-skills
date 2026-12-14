@@ -196,6 +196,22 @@ Each row targets its own `entityIds` + `propertyPath` + `value`. Batch every pat
 
 ---
 
+## `update_story_settings`
+
+Paths are relative to `settings`. Send the language pair together. Rules in [story-settings.md](story-settings.md).
+
+```json
+{
+  "updates": [
+    { "propertyPath": "availableLanguages", "value": ["pt-PT", "es", "en-US"] },
+    { "propertyPath": "defaultLanguage", "value": "pt-PT" },
+    { "propertyPath": "options.hideShare", "value": true }
+  ]
+}
+```
+
+---
+
 ## `insert_assets`
 
 Places existing story or library assets. One call can span several scenes: rows carry their own `sceneId`, the top-level one is the fallback.

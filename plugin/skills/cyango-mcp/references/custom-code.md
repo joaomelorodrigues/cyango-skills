@@ -10,7 +10,7 @@ differs is the host: when the block runs and what it receives.
 |---------|-----------|------|---------------|------------|
 | `CUSTOM_CODE` action | Entity `actions.currentValue` or scene `sceneActions` | Once, when its event fires | The shared scope | Writable through current MCP tools |
 | `GUI_CUSTOM_CODE` entity | Entity `customCode` | On mount, then every frame, then disposed | The shared scope | Blocked until the MCP server ships a cyango-shared with `EntityTypes.GUI_CUSTOM_CODE` |
-| Story Head/Footer code | `settings.customHeadCode` / `settings.customFooterCode` | On story load | `console` and timers only, no `cyango` | Inspectable with `get_story_state`; current MCP has no story-settings write tool |
+| Story Head/Footer code | `settings.customHeadCode` / `settings.customFooterCode` | On story load | `console` and timers only, no `cyango` | Writable with `update_story_settings` (`{ code }` only) |
 
 `compiledCode` is written by the editor when the story is saved, and the player runs it in
 preference to `code`. Never author `compiledCode` by hand; write `code` and let the save produce it.
@@ -283,7 +283,7 @@ If code calls `instantiatePrefab()`, make sure the prefab is bundled in the stor
 
 - Prefabs referenced by normal `INSTANTIATE_PREFAB` actions are included automatically.
 - Prefabs referenced only by custom code must be present in `settings.options.customCodePrefabIds` so `storyJson.prefabs` keeps a snapshot.
-- Current MCP can instantiate an existing story prefab with `instantiate_prefab`, but it cannot currently edit `settings.options.customCodePrefabIds` because that is a story-settings patch.
+- Set them with `update_story_settings` at `options.customCodePrefabIds` (the full list of workspace prefab ids). The editor copies each prefab into `storyJson.prefabs`. See [story-settings.md](story-settings.md).
 
 ## Params
 
@@ -553,11 +553,21 @@ Runtime behavior:
 - These snippets are evaluated by the same sandbox helper but **without** the `cyango` namespace. Do not use `cyango.storyState`, `cyango.utils`, entity IDs, scene actions, or prefab APIs here.
 - Direct browser globals are blocked. `console`, safe `setTimeout` / `setInterval`, and the code's own local variables are available.
 
-Current MCP limitation:
+Write with `update_story_settings`:
 
-- The enabled MCP tools expose `get_story_state`, `update_entities`, and `update_scenes`, but no story-level update command.
-- Therefore an MCP agent can inspect existing Head/Footer code with `get_story_state`, but should not claim it has patched Head/Footer code through `update_scenes` or `update_entities`.
-- If the MCP server later adds a story-settings patch tool, write these as full values at `settings.customHeadCode` and `settings.customFooterCode` with `{ "code": "...", "errorMessages": [] }`.
+```json
+{
+  "updates": [
+    { "propertyPath": "customHeadCode", "value": { "code": "console.log('head init');" } },
+    { "propertyPath": "customFooterCode", "value": { "code": "console.log('footer init');" } }
+  ]
+}
+```
+
+- Send `{ code }` only. A value with `compiledCode`, `errorMessages` or any other key is refused.
+- The editor keeps `errorMessages`, clears the old `compiledCode`, and compiles the new code on save.
+- Read the current code with `get_story_state` first. The write replaces the whole `code`.
+- Do not write Head/Footer code through `update_scenes` or `update_entities`. See [story-settings.md](story-settings.md).
 
 ## Verification
 

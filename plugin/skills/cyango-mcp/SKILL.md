@@ -3,13 +3,13 @@ name: cyango-mcp
 description: 'Cyango MCP: edit a live Cyango story through the batched MCP tools. Use for any Cyango MCP or bridge work, and for story-editing asks that never say "MCP": scenes, GUI and 3D layout, models and splats, lights, actions, timelines, custom code, prefabs, assets, xr/stores shops and products.'
 ---
 
-**@cyango-tools/skills version:** `1.5.29`
+**@cyango-tools/skills version:** `1.5.30`
 
 # Cyango MCP Skill
 
-Write tools are plural and batched: `add_entities`, `remove_entities`, `update_entities`, `add_scenes`, `remove_scenes`, `update_scenes`. `add_scene`, `remove_scene` and `update_scene` are one-scene wrappers over the same protocol. Single-write bridge commands (`addEntity`, `updateScene`, …) do not exist in protocol v8.
+Write tools are plural and batched: `add_entities`, `remove_entities`, `update_entities`, `add_scenes`, `remove_scenes`, `update_scenes`. `add_scene`, `remove_scene` and `update_scene` are one-scene wrappers over the same protocol. Single-write bridge commands (`addEntity`, `updateScene`, …) do not exist in protocol v9.
 
-Utility tools: `bridge_status` (connection, connected app, queue depth, protocol version), `validate_patch` (check property paths offline, no editor round-trip), `instantiate_prefab`, `list_assets` / `insert_assets` / `upload_assets` / `remove_assets`, `list_asset_providers` / `search_provider_assets` for free stock assets, `get_story_state`.
+Utility tools: `bridge_status` (connection, connected app, queue depth, protocol version), `validate_patch` (check property paths offline, no editor round-trip), `instantiate_prefab`, `list_assets` / `insert_assets` / `upload_assets` / `remove_assets`, `list_asset_providers` / `search_provider_assets` for free stock assets, `get_story_state`, and `update_story_settings` for story settings (languages, theme, player buttons, branding, allowed origins, tags, Head/Footer code). Read [story-settings.md](references/story-settings.md) before you write settings.
 
 xr/stores tools: `list_ecommerce_stores`, `list_store_products`, `set_story_ecommerce_store`, `assign_products`, `add_product_entities`, and the catalog tools `create_products`, `update_products`, `delete_products`, `move_products`. Read [xr-stores.md](references/xr-stores/xr-stores.md) first.
 
@@ -64,6 +64,7 @@ Types that no longer exist: `EMBED_*` entities and `LIVESTREAM_*` scenes. Older 
 | Click behavior, show/hide, go-to-scene, media control, GPS | [actions.md](references/actions/actions.md) |
 | Which entity type or custom-code surface to use | [entity-choice.md](rules/entity-choice.md) → then [custom-code.md](references/custom-code.md) if code is needed |
 | Custom JavaScript, story Head/Footer code | [custom-code.md](references/custom-code.md) |
+| Story languages, default language, theme, player buttons, branding, allowed origins, tags | [story-settings.md](references/story-settings.md), `update_story_settings` |
 | Importing files, placing existing assets | [assets-common.md](references/assets/assets-common.md) |
 | Stock photos, videos, HDRIs or models the user does not have | [assets-common.md](references/assets/assets-common.md#provider-public-assets), `list_asset_providers` → `search_provider_assets` → `insert_assets` |
 | A 3D model, a splat scan | [models-common.md](references/entities/models/models-common.md) |
