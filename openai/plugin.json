@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "Cyango",
         "shortDescription": "Build virtual tours and apps",
-        "longDescription": "Cyango edits the story that is open in Cyango xr/studio. Ask for a change in plain words and see it land in the editor: add and arrange scenes, build GUI panels, buttons and text, place 3D models, primitives, lights and Gaussian splats, wire up actions and timelines, and insert free stock images and models with their author and license.\n\nIt also manages the product catalog of your Cyango shops: create, edit, move and delete products, and place them in a story.\n\nSign in with your Cyango account when you connect. Then open a story in Cyango xr/studio and turn MCP on in Story Settings, or select the link icon in the xr/stores header for catalog work. Saving a story stays a manual step in the editor.\n\nGuide: https://cyango.com/docs/studio/ai-agents-mcp",
+        "longDescription": "Cyango edits the story that is open in Cyango xr/studio. Ask for a change in plain words and see it land in the editor: add and arrange scenes, build GUI panels, buttons and text, place 3D models, primitives, lights and Gaussian splats, wire up actions and timelines, insert free stock images and models with their author and license, and change story settings such as languages, theme and player buttons.\n\nIt also manages the product catalog of your Cyango shops: create, edit, move and delete products, and place them in a story.\n\nSign in with your Cyango account when you connect. Then open a story in Cyango xr/studio and turn MCP on in Story Settings, or select the link icon in the xr/stores header for catalog work. Saving a story stays a manual step in the editor.\n\nGuide: https://cyango.com/docs/studio/ai-agents-mcp",
         "developerName": "Cyango",
         "category": "Creativity",
         "capabilities": [
@@ -31,6 +31,7 @@
           "Insert stock assets",
           "Upload assets",
           "Instantiate prefabs",
+          "Edit story settings",
           "Link store products",
           "Manage product catalog"
         ],
@@ -82,6 +83,12 @@
               "prompt": "List the assets attached to my open Cyango story. Give the name and category of each asset.",
               "tools_triggered": "list_assets",
               "expected_behavior": "The reply lists the assets attached to the sample story with their names and categories. The call succeeds without a folder ID and nothing in the story changes."
+            },
+            {
+              "description": "Change the story languages. Setup: on a computer, sign in at https://studio.cyango.com with the test account from Review details, open the story Review sample, turn MCP on in Story Settings, and keep that tab open. ChatGPT Web and Mobile then both use that tab.",
+              "prompt": "Make Portuguese (Portugal) the default language of my Cyango story, and also offer Spanish and English.",
+              "tools_triggered": "update_story_settings",
+              "expected_behavior": "One update_story_settings call sets availableLanguages to pt-PT, es and en-US and defaultLanguage to pt-PT. The reply confirms the default and the three languages. Story Settings > Languages shows the same. A second run gives the same result. get_story_state before the change is also correct."
             }
           ],
           "negative": [
@@ -106,7 +113,7 @@
         "commerce_description": "This plugin does not sell products or process payments. It can read the product catalog of a shop the user already has in Cyango, edit the products of Cyango shops (names, descriptions, variants, prices, stock, media, visibility), and link products to entities in the story. Shopify products keep their names, prices and stock from Shopify. Checkout happens only in the published Cyango story, outside ChatGPT."
       },
       "publication": {
-        "release_notes": "Fixes ChatGPT authentication by declaring OAuth Dynamic Client Registration and the mcp scope in the packaged server configuration. Every tool now advertises its OAuth security scheme. list_assets now works without a folder ID by listing assets attached to the open story."
+        "release_notes": "Adds update_story_settings. It changes the settings of the open story in one call: default and available languages, theme, player buttons, branding, allowed origins, tags, and Head and Footer code. The editor applies the change like the Story Settings panel, so the user can undo it. The skill documents the new tool."
       }
     }
   }
