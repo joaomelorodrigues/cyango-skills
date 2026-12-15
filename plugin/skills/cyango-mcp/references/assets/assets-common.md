@@ -8,7 +8,7 @@ Use this guide when working with editor assets through MCP.
 - `search_provider_assets` — search one provider for free stock assets; results are insertable by id for 10 minutes.
 - `list_assets` — list assets from:
   - story assets (`activeStoryJson.assets`)
-  - user library assets (`getAssets(folderId, page, perPage, filters)`)
+  - user library assets: one page from every folder of the workspace, or from one folder with `folderId`. Listing does not change the Assets panel.
   - both merged
 - `insert_assets` — insert one or many assets in one batched call. Each row may set `sceneId`; optional top-level `sceneId` is the fallback for rows that omit it, so **one call can target one or more scenes** (the MCP server sends one bridge `insertAssets` per distinct scene).
 - `upload_assets` — upload assets from public http(s) URLs through the editor upload pipeline. Returns uploaded asset IDs and can optionally chain an insert. Local files and folders are not supported: ask the user to upload them in the editor, then use `list_assets`.
@@ -20,8 +20,8 @@ Use this guide when working with editor assets through MCP.
 {
   scope: "story" | "library" | "both", // default: "story"
   category?: string,
-  folderId?: string, // required for library/both
-  fileTypes?: string[],
+  folderId?: string, // library/both only; default: every folder of the workspace
+  fileTypes?: string[], // extensions ("png", "jpg", "glb", "ttf") or mime types ("image/png", "image/*"); unknown values return an error
   page?: number, // default 1
   perPage?: number, // default 12
   search?: string
@@ -121,11 +121,26 @@ When assets need different placements:
 
 ## `list_assets` response shape
 
-Each row is a lite projection, not the full `IAsset`:
+```ts
+{
+  assets: LiteAsset[],
+  // library/both scopes only:
+  folder: "all" | { id, name }, // what was listed
+  openFolder: { id, name } | null, // the folder the Assets panel shows, or opens with if the panel is closed
+  page: number,
+  hasMore: boolean,
+  totalCount: number, // library assets that match the filters
+  folders: Array<{ id, name }> // every library folder; pass one id as folderId to list it
+}
+```
+
+Each `LiteAsset` is a lite projection, not the full `IAsset`. Library listings add `folderName`:
 
 ```ts
-{ id, name, assetCategory, mimeType, thumbnailUrl, assetFolderId, ready }
+{ id, name, assetCategory, mimeType, thumbnailUrl, assetFolderId, ready, folderName? }
 ```
+
+To find an asset by name, call `list_assets` with `scope: "library"` and `search`, without `folderId`. When the user names a folder, find its id in `folders`. For "the folder I have open", use `openFolder.id`. Then list again with that `folderId`.
 
 `ready: false` means the worker is still converting — insert it anyway (the entity binds by id) but expect the viewport to fill in late. Credits/license metadata on provider assets is **not** in this projection; read it in the editor's asset info panel.
 
@@ -172,7 +187,8 @@ Hotlinked assets depend on the provider staying up, which is fine while drafting
 ## Story vs library
 
 - Story assets live in `activeStoryJson.assets` and are immediately available for insert.
-- Library assets require `folderId` to page through `/assets/getAssets/:folderId`.
+- Library assets come one page at a time: from every workspace folder (`/asset/getWorkspaceAssets`), or from one folder with `folderId` (`/asset/getAssets/:folderId`). Hidden system folders are not listed.
+- Library assets from a `list_assets` call stay insertable by id for 10 minutes. After that, list again or pass `assetFolderId` and `page` on the insert row.
 - `insert_assets` auto-attaches library assets into the open story by default (`attachToStory !== false`).
 
 ## Asset category -> default entity type
