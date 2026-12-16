@@ -8,12 +8,30 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://mcp.cyango.com/authorize",
+            "tokenUrl": "https://mcp.cyango.com/token",
+            "registrationUrl": "https://mcp.cyango.com/register",
             "client": {
               "mode": "dcr"
             },
+            "authorizationServerBase": "https://mcp.cyango.com/",
+            "resource": "https://mcp.cyango.com/mcp",
             "baseScopes": [
               "mcp"
-            ]
+            ],
+            "defaultScopes": [
+              "mcp"
+            ],
+            "oidcEnabled": false,
+            "revocationUrl": "https://mcp.cyango.com/revoke",
+            "scopesSupported": [
+              "mcp"
+            ],
+            "tokenEndpointAuthMethodsSupported": [
+              "client_secret_post",
+              "none"
+            ],
+            "authorizationResponseIssParameterSupported": false
           }
         }
       }

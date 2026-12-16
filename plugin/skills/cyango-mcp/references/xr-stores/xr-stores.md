@@ -47,7 +47,7 @@ Shapes: `interface IEntityXRStore`, `interface IECommerceStoreProduct` and `inte
 
 - The player takes the first target: `targetEntitiesIds[0]`, then entities that match `targetTags`. With no targets, it uses the entity that owns the action.
 - It reads `xrStore.ecommerceStoreProductId` from that target. The target must be in the active scene.
-- It pauses the timeline and opens the shop panel on the product page. In VR or AR, it opens the `ECOMMERCE` system modal.
+- It opens the shop panel on the product page. In VR or AR, it opens the `ECOMMERCE` system modal. It does not pause the timeline: add `PAUSE_TIMELINE` to the same event if needed.
 - It does nothing when the story has no `ecommerceStoreId`. The panel stays empty when the product is not in the story shop.
 
 **A separate "Buy" button.** Give the button an `OPEN_PRODUCT` action with `targetEntitiesIds: ["<product entity id>"]`. The button itself needs no `xrStore`.

@@ -17,6 +17,10 @@ const auth = mcp.mcpServers?.cyango?.extensions?.["com.openai"]?.auth;
 if (auth?.type !== "oauth" || auth?.client?.mode !== "dcr" || !auth.baseScopes?.includes("mcp")) {
   throw new Error("openai/mcp.json must declare OAuth DCR with the mcp scope");
 }
+// OpenAI rejects the upload without these, even though the server publishes them in its OAuth metadata.
+for (const field of ["authorizationUrl", "tokenUrl", "registrationUrl"]) {
+  if (!auth[field]?.startsWith("https://")) throw new Error(`openai/mcp.json auth needs an https ${field}`);
+}
 fs.rmSync(buildDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(stageDir, "assets"), { recursive: true });
 

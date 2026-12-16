@@ -49,6 +49,8 @@ Every other field is a **companion**, read only when `type` is the `ActionType` 
 | `OPEN_MODAL` | Open a modal overlay. | `modal`, an `IModal` |
 | `CLOSE_MODAL` | Close a modal. | No payload |
 
+Modals do not pause or resume the timeline. To pause while a modal is open, add `PAUSE_TIMELINE` to the same event as `OPEN_MODAL`, and `PLAY_TIMELINE` to the close button.
+
 `modal` is an `IModal`. Full shape in [cyango-shared-types.md](../cyango-shared-types.md), `interface IModal`. The parts that catch people out:
 
 - **`modalType`** picks the body: `TEXT`, `IMAGE`, `VIDEO`, `EXTERNAL_VIDEO`, `GALLERY`, `AUDIO`, `MODEL3D`, `NONE`.
